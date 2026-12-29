@@ -1,0 +1,30 @@
+workflows:
+  probe-macos:
+    name: 00 probe macos
+    instance_type: mac_mini_m2
+    max_build_duration: 120
+    scripts:
+      - name: Probe toolchain
+        script: |
+          set -x
+          sw_vers
+          uname -m
+          sysctl -n hw.memsize
+          df -h /
+          echo "--- xcode-select ---"
+          xcode-select -p
+          echo "--- Xcode apps ---"
+          ls -d /Applications/Xcode*.app 2>/dev/null || echo "no Xcode.app found"
+          echo "--- xcodebuild ---"
+          xcodebuild -version 2>&1 || true
+          echo "--- iPhoneOS SDK ---"
+          xcrun --sdk iphoneos --show-sdk-version 2>&1 || true
+          echo "--- brew ---"
+          which brew 2>&1 || true
+          brew --version 2>&1 | head -n 1 || true
+          echo "--- python ---"
+          python3 --version 2>&1 || true
+          echo "--- git clone speed test (shallow) ---"
+          time git clone --depth 1 https://github.com/UniXNU/UniXNU-sheng /tmp/probe-device 2>&1 | tail -n 5
+          ls /tmp/probe-device | head -n 30
+          echo "PROBE_DONE"
