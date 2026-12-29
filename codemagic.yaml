@@ -94,7 +94,11 @@ workflows:
           echo "rust channel: $RUST_CHANNEL"
           rustup toolchain install "$RUST_CHANNEL" --profile minimal --component rust-src
           rustup default "$RUST_CHANNEL"
-          rustc --version
+          export RUSTUP_HOME="$HOME/.rustup"
+          export CARGO_HOME="$HOME/.cargo"
+          export PATH="$RUSTUP_HOME/toolchains/${RUST_CHANNEL}-aarch64-apple-darwin/bin:$CARGO_HOME/bin:$PATH"
+          rustc --version || { ls "$RUSTUP_HOME/toolchains" >&2; exit 1; }
+          cargo --version
 
           echo "===== prepare installation ====="
           cd "$WORK/UniXNU"
