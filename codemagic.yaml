@@ -149,7 +149,6 @@ workflows:
           fi
           if [ -f "$WORK_DIR/userdata/userdata-root.img" ]; then
             cp "$WORK_DIR/userdata/userdata-root.json" "$CM_BUILD_DIR/artifacts/"
-            zstd -T0 -3 --sparse "$WORK_DIR/userdata/userdata-root.img" -o "$CM_BUILD_DIR/artifacts/userdata-root.img.zst"
           fi
           ls -lh "$CM_BUILD_DIR/artifacts"
           echo BUILD_DONE
